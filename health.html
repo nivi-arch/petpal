@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Health &amp; Vaccination Tracker – PetPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main id="healthPageRoot" class="container page-section">
+    <div class="page-header">
+      <div>
+        <h1>Pet Health &amp; Vaccination Tracker 💉</h1>
+        <p class="text-muted">Manage pet profiles, vaccinations, deworming schedules, allergies, and medical history.</p>
+      </div>
+      <a href="vets.html" class="btn btn-secondary">Book a Vet Visit →</a>
+    </div>
+
+    <div class="health-layout">
+      <aside>
+        <div class="card panel-card" style="margin-bottom: 1.25rem;">
+          <h3>+ Add Pet Profile</h3>
+          <form id="addHealthPetForm" class="form-stack" style="margin-top: 0.75rem;">
+            <div>
+              <label for="hpName">Pet Name</label>
+              <input type="text" id="hpName" required placeholder="e.g., Buddy">
+            </div>
+            <div class="form-grid">
+              <div>
+                <label for="hpType">Type</label>
+                <select id="hpType">
+                  <option value="Dog">Dog</option>
+                  <option value="Cat">Cat</option>
+                  <option value="Rabbit">Rabbit</option>
+                  <option value="Bird">Bird</option>
+                </select>
+              </div>
+              <div>
+                <label for="hpAge">Age</label>
+                <input type="text" id="hpAge" required placeholder="2 years">
+              </div>
+            </div>
+            <div>
+              <label for="hpBreed">Breed</label>
+              <input type="text" id="hpBreed" required placeholder="Golden Retriever">
+            </div>
+            <div>
+              <label for="hpWeight">Weight (optional)</label>
+              <input type="text" id="hpWeight" placeholder="24 kg">
+            </div>
+            <div>
+              <label for="hpImage">Photo URL (optional)</label>
+              <input type="url" id="hpImage" placeholder="https://images.unsplash.com/...">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Save Pet Profile</button>
+          </form>
+        </div>
+
+        <h3 style="margin-bottom: 0.75rem;">My Pet Profiles</h3>
+        <div id="healthPetsList"></div>
+      </aside>
+
+      <section id="healthPetDetailPanel"></section>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/notifications.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/health.js" defer></script>
+</body>
+</html>

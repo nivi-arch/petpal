@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetPal – Smart Pet Care &amp; Adoption Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">🐾 Smart Pet Care &amp; Adoption</span>
+          <h1>Find Your Best Friend &amp; Care for Them <span>Smarter</span></h1>
+          <p>Browse verified pets for adoption, track vaccinations and medical history, book trusted veterinarians, shop pet essentials, and reunite lost pets with their families.</p>
+          <div class="hero-cta">
+            <a href="pets.html" class="btn btn-primary btn-lg">Browse Pets</a>
+            <a href="register.html" class="btn btn-outline btn-lg">Create Free Account</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80" alt="Happy dogs running together" class="hero-img">
+          <div class="hero-float-card">
+            <span style="font-size:1.6rem;">🩺</span>
+            <div>
+              <strong>All-in-One Pet Hub</strong>
+              <div class="text-xs text-muted">Adoption • Vets • Health • Shop</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <h2>Featured Companions</h2>
+            <p class="text-muted">Meet loving dogs, cats, rabbits, and birds looking for a home.</p>
+          </div>
+          <a href="pets.html" class="btn btn-secondary">View All Pets →</a>
+        </div>
+        <div id="featuredPetsGrid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <section class="page-section" style="padding-top: 0;">
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <h2>Everything Your Pet Needs</h2>
+            <p class="text-muted">Designed for pet owners, adopters, and veterinarians.</p>
+          </div>
+        </div>
+        <div class="features-grid">
+          <article class="card feature-card">
+            <div class="feature-icon">🏡</div>
+            <h3>Smart Pet Adoption</h3>
+            <p class="text-muted text-sm">Filter by breed, age, city, and price, contact owners directly, and track adoption approval status in real time.</p>
+            <a href="pets.html" class="btn btn-sm btn-outline">Explore Marketplace</a>
+          </article>
+          <article class="card feature-card">
+            <div class="feature-icon">💉</div>
+            <h3>Health &amp; Vaccine Tracker</h3>
+            <p class="text-muted text-sm">Maintain pet health profiles, log deworming and allergies, and get red alerts for overdue vaccinations.</p>
+            <a href="health.html" class="btn btn-sm btn-outline">Open Health Tracker</a>
+          </article>
+          <article class="card feature-card">
+            <div class="feature-icon">🩺</div>
+            <h3>Vet Slot Booking</h3>
+            <p class="text-muted text-sm">Browse verified veterinarians, reserve open date and time slots with zero double-booking, and manage visits.</p>
+            <a href="vets.html" class="btn btn-sm btn-outline">Book a Vet</a>
+          </article>
+          <article class="card feature-card">
+            <div class="feature-icon">🛒</div>
+            <h3>Curated Pet Shop</h3>
+            <p class="text-muted text-sm">Shop nutritious food, enrichment toys, grooming supplies, and accessories with easy cart &amp; order tracking.</p>
+            <a href="products.html" class="btn btn-sm btn-outline">Visit Shop</a>
+          </article>
+          <article class="card feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Lost &amp; Found Board</h3>
+            <p class="text-muted text-sm">Post lost or found pet alerts by city, search sightings, and mark cases resolved once reunited.</p>
+            <a href="lost-found.html" class="btn btn-sm btn-outline">Lost &amp; Found</a>
+          </article>
+          <article class="card feature-card">
+            <div class="feature-icon">🔔</div>
+            <h3>Live Alerts &amp; Dashboards</h3>
+            <p class="text-muted text-sm">Dedicated Owner and Admin dashboards with analytics charts, order controls, and instant bell notifications.</p>
+            <a href="login.html" class="btn btn-sm btn-outline">Sign In</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/notifications.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/pets.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard – PetPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main id="adminDashboardRoot" class="container page-section">
+    <div class="page-header">
+      <div>
+        <h1>PetPal Admin Dashboard 🛡️</h1>
+        <p class="text-muted">Moderate pet listings, manage owners &amp; sellers, review adoptions, and oversee the marketplace.</p>
+      </div>
+    </div>
+
+    <div class="dashboard-layout">
+      <aside class="card dashboard-sidebar">
+        <div class="sidebar-title">Admin Controls</div>
+        <nav class="sidebar-nav">
+          <button type="button" class="sidebar-btn active" data-admin-tab="overview">📊 Full Overview</button>
+          <button type="button" class="sidebar-btn" data-admin-tab="approvals">
+            <span>✅ Pet Approvals</span>
+            <span id="navPendingPetsBadge" class="sidebar-badge-red">0</span>
+          </button>
+          <button type="button" class="sidebar-btn" data-admin-tab="adoptions">🏡 Adoption Requests</button>
+          <button type="button" class="sidebar-btn" data-admin-tab="pets">🐾 Manage Pets</button>
+          <button type="button" class="sidebar-btn" data-admin-tab="users">👥 Manage Users</button>
+          <button type="button" class="sidebar-btn" data-admin-tab="products">🛍️ Manage Products</button>
+          <button type="button" class="sidebar-btn" data-admin-tab="orders">📦 Manage Orders</button>
+        </nav>
+      </aside>
+
+      <div>
+        <div class="stats-grid">
+          <div class="stat-card stat-card-amber">
+            <div class="stat-label">Pending Pet Approvals</div>
+            <div id="statAdminPendingPets" class="stat-value">0</div>
+          </div>
+          <div class="stat-card stat-card-green">
+            <div class="stat-label">Approved Pets</div>
+            <div id="statAdminApprovedPets" class="stat-value">0</div>
+          </div>
+          <div class="stat-card stat-card-rose">
+            <div class="stat-label">Rejected Pets</div>
+            <div id="statAdminRejectedPets" class="stat-value">0</div>
+          </div>
+          <div class="stat-card stat-card-orange">
+            <div class="stat-label">Total Owners</div>
+            <div id="statAdminOwners" class="stat-value">0</div>
+          </div>
+          <div class="stat-card stat-card-teal">
+            <div class="stat-label">Total Sellers</div>
+            <div id="statAdminSellers" class="stat-value">0</div>
+          </div>
+          <div class="stat-card stat-card-indigo">
+            <div class="stat-label">Pending Adoptions</div>
+            <div id="statAdminAdoptions" class="stat-value">0</div>
+          </div>
+        </div>
+
+        <div class="mini-stats-strip card">
+          <span>Total Users: <strong id="statAdminUsers">0</strong></span>
+          <span>Total Pets: <strong id="statAdminPets">0</strong></span>
+          <span>Vet Appointments: <strong id="statAdminAppts">0</strong></span>
+          <span>Shop Orders: <strong id="statAdminOrders">0</strong></span>
+          <span>Lost/Found Posts: <strong id="statAdminLF">0</strong></span>
+        </div>
+
+        <section class="card chart-card" data-admin-section="chart">
+          <div class="section-head-row">
+            <h2>Platform Moderation &amp; Activity Overview</h2>
+            <span class="text-sm text-muted">Live counts from localStorage</span>
+          </div>
+          <canvas id="adminBarChart"></canvas>
+        </section>
+
+        <section class="card dash-section" data-admin-section="approvals">
+          <div class="section-head-row">
+            <h2>✅ Pet Listing Approvals</h2>
+            <span class="text-sm text-muted">Accept to publish publicly or Reject with feedback</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Pet</th>
+                  <th>Breed &amp; Age</th>
+                  <th>Price</th>
+                  <th>City</th>
+                  <th>Posted By</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminPetApprovalsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card dash-section" data-admin-section="adoptions">
+          <div class="section-head-row">
+            <h2>🏡 Adoption Requests</h2>
+            <span class="text-sm text-muted">Accepting marks the pet Adopted &amp; rejects other pending requests for it</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Pet</th>
+                  <th>Applicant</th>
+                  <th>Location &amp; Home</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminAdoptionsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card dash-section" data-admin-section="pets">
+          <div class="section-head-row">
+            <h2>🐾 Manage All Pets</h2>
+            <button type="button" id="adminOpenAddPetBtn" class="btn btn-sm btn-primary">+ Add Pet</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Pet</th>
+                  <th>Type &amp; Breed</th>
+                  <th>City</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminPetsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card dash-section" data-admin-section="users">
+          <div class="section-head-row">
+            <h2>👥 Manage Users, Owners &amp; Sellers</h2>
+          </div>
+          <div class="category-pills" style="margin-bottom: 1rem;">
+            <button type="button" class="pill-btn active" data-user-filter="all">All Users</button>
+            <button type="button" class="pill-btn" data-user-filter="owner">Pet Owners</button>
+            <button type="button" class="pill-btn" data-user-filter="seller">Sellers</button>
+            <button type="button" class="pill-btn" data-user-filter="adopter">Adopters/Buyers</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Join Date</th>
+                  <th>Pets Listed</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card dash-section" data-admin-section="products">
+          <div class="section-head-row">
+            <h2>🛍️ Manage Products</h2>
+            <button type="button" id="adminOpenAddProdBtn" class="btn btn-sm btn-primary">+ Add Product</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card dash-section" data-admin-section="orders">
+          <div class="section-head-row">
+            <h2>📦 Manage Orders</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Update Status</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Reject Pet Reason Modal -->
+  <div id="adminRejectPetModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="rejectPetModalTitle">Reject Pet Listing</h2>
+        <button type="button" id="closeRejectPetModal" class="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <form id="adminRejectPetForm" class="form-stack">
+        <input type="hidden" id="rejectPetId">
+        <div>
+          <label for="rejectPetReason">Rejection Reason</label>
+          <textarea id="rejectPetReason" rows="3" required placeholder="Explain what needs to be fixed before resubmitting..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-danger-outline btn-block" style="background:#fee2e2;">Confirm Rejection &amp; Notify Poster</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reusable Confirm Action Modal -->
+  <div id="adminConfirmModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h2 id="confirmModalTitle">Confirm Action</h2>
+        <button type="button" id="closeConfirmModal" class="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <p id="confirmModalMessage" style="margin-bottom: 1.25rem;"></p>
+      <div style="display:flex;gap:0.75rem;justify-content:flex-end;">
+        <button type="button" id="cancelConfirmBtn" class="btn btn-outline btn-sm">Cancel</button>
+        <button type="button" id="acceptConfirmBtn" class="btn btn-danger-outline btn-sm" style="background:#fee2e2;">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Add/Edit Pet Modal -->
+  <div id="adminPetModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="adminPetModalTitle">Add New Pet</h2>
+        <button type="button" id="closeAdminPetModal" class="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <form id="adminPetForm" class="form-grid">
+        <input type="hidden" id="adminPetId">
+        <div>
+          <label for="adminPetName">Name</label>
+          <input type="text" id="adminPetName" required>
+        </div>
+        <div>
+          <label for="adminPetType">Type</label>
+          <select id="adminPetType" required>
+            <option value="Dog">Dog</option>
+            <option value="Cat">Cat</option>
+            <option value="Rabbit">Rabbit</option>
+            <option value="Bird">Bird</option>
+          </select>
+        </div>
+        <div>
+          <label for="adminPetBreed">Breed</label>
+          <input type="text" id="adminPetBreed" required>
+        </div>
+        <div>
+          <label for="adminPetAge">Age (years)</label>
+          <input type="number" id="adminPetAge" step="0.1" min="0.1" required>
+        </div>
+        <div>
+          <label for="adminPetPrice">Price ($)</label>
+          <input type="number" id="adminPetPrice" min="0" value="0" required>
+        </div>
+        <div>
+          <label for="adminPetCity">City</label>
+          <input type="text" id="adminPetCity" required>
+        </div>
+        <div>
+          <label for="adminPetStatus">Status</label>
+          <select id="adminPetStatus">
+            <option value="Approved">Approved</option>
+            <option value="Pending">Pending</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Adopted">Adopted</option>
+          </select>
+        </div>
+        <div>
+          <label for="adminPetImage">Image URL</label>
+          <input type="url" id="adminPetImage" placeholder="https://...">
+        </div>
+        <div class="form-full">
+          <label for="adminPetDesc">Description</label>
+          <textarea id="adminPetDesc" rows="3" required></textarea>
+        </div>
+        <div class="form-full">
+          <button type="submit" class="btn btn-primary btn-block">Save Pet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Add/Edit Product Modal -->
+  <div id="adminProductModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="adminProductModalTitle">Add New Product</h2>
+        <button type="button" id="closeAdminProdModal" class="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <form id="adminProductForm" class="form-grid">
+        <input type="hidden" id="adminProdId">
+        <div class="form-full">
+          <label for="adminProdName">Product Name</label>
+          <input type="text" id="adminProdName" required>
+        </div>
+        <div>
+          <label for="adminProdCategory">Category</label>
+          <select id="adminProdCategory" required>
+            <option value="Food">Food</option>
+            <option value="Toys">Toys</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Grooming">Grooming</option>
+          </select>
+        </div>
+        <div>
+          <label for="adminProdPrice">Price ($)</label>
+          <input type="number" id="adminProdPrice" step="0.01" min="0" required>
+        </div>
+        <div>
+          <label for="adminProdStock">Stock</label>
+          <input type="number" id="adminProdStock" min="0" value="25" required>
+        </div>
+        <div>
+          <label for="adminProdImage">Image URL</label>
+          <input type="url" id="adminProdImage" placeholder="https://...">
+        </div>
+        <div class="form-full">
+          <label for="adminProdDesc">Description</label>
+          <textarea id="adminProdDesc" rows="3" required></textarea>
+        </div>
+        <div class="form-full">
+          <button type="submit" class="btn btn-primary btn-block">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/notifications.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/shop.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>

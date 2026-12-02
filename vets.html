@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veterinary Appointments – PetPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main class="container page-section">
+    <div class="page-header">
+      <div>
+        <h1>Veterinary Appointment Booking 🩺</h1>
+        <p class="text-muted">Choose a verified veterinarian, pick a pet, date, and open time slot with zero double-booking.</p>
+      </div>
+    </div>
+
+    <div class="card filter-bar" style="grid-template-columns: 1.8fr 1fr;">
+      <input type="text" id="vetSearchInput" placeholder="Search by vet name, clinic, or specialty..." aria-label="Search vets">
+      <select id="vetCityFilter" aria-label="Filter vets by city">
+        <option value="all">All Cities</option>
+      </select>
+    </div>
+
+    <div id="vetsGrid" class="cards-grid-3" style="margin-bottom: 2.5rem;"></div>
+
+    <section>
+      <h2 style="margin-bottom: 1rem;">My Appointments 📅</h2>
+      <div id="myAppointmentsList"></div>
+    </section>
+  </main>
+
+  <div id="bookVetModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="bookingVetTitle">Book Vet Appointment</h2>
+        <button type="button" id="closeBookVetModal" class="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <form id="bookVetForm" class="form-stack">
+        <input type="hidden" id="bookingVetId">
+        <div>
+          <label for="bookingPetSelect">Choose Pet</label>
+          <select id="bookingPetSelect" required></select>
+        </div>
+        <div id="bookingPetCustomWrap" class="hidden">
+          <label for="bookingPetCustom">Pet Name</label>
+          <input type="text" id="bookingPetCustom" placeholder="Enter your pet's name">
+        </div>
+        <div>
+          <label for="bookingDate">Appointment Date</label>
+          <input type="date" id="bookingDate" required>
+        </div>
+        <div>
+          <label>Select Available Time Slot</label>
+          <div id="bookingSlotsContainer" class="slots-select-grid"></div>
+        </div>
+        <div>
+          <label for="bookingReason">Reason for Visit</label>
+          <textarea id="bookingReason" rows="2" required placeholder="e.g., Annual booster vaccination, wellness checkup..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Confirm Appointment</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/notifications.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/vets.js" defer></script>
+</body>
+</html>

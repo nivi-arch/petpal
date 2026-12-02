@@ -1,0 +1,7 @@
+services:
+  petpal:
+    build: .
+    image: petpal:latest
+    container_name: petpal
+    ports: [ "8080:80" ]
+    restart: unless-stopped

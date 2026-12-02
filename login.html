@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – PetPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main class="container">
+    <section class="card auth-wrapper">
+      <h1>Welcome Back 🐾</h1>
+      <p class="text-muted">Sign in to manage pets, adoptions, appointments, and orders.</p>
+
+      <div id="loginError" class="form-error hidden" role="alert"></div>
+
+      <form id="loginForm" class="form-stack" style="margin-top: 1rem;">
+        <div>
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com">
+        </div>
+        <div>
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter your password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+
+      <div class="demo-box">
+        <strong class="text-sm">Quick Demo Accounts:</strong>
+        <p class="text-xs text-muted" style="margin: 0.2rem 0 0;">Click a button to autofill demo credentials.</p>
+        <div class="demo-btns">
+          <button type="button" class="btn btn-sm btn-secondary" data-demo-email="owner@petpal.com" data-demo-password="owner123">Pet Owner Demo</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-demo-email="seller@petpal.com" data-demo-password="seller123">Seller Demo</button>
+          <button type="button" class="btn btn-sm btn-outline" data-demo-email="admin@petpal.com" data-demo-password="admin123">Admin Demo</button>
+        </div>
+      </div>
+
+      <p class="text-center text-sm" style="margin-top: 1.25rem;">
+        New to PetPal? <a href="register.html"><strong>Create an account</strong></a>
+      </p>
+    </section>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/notifications.js" defer></script>
+  <script src="js/layout.js" defer></script>
+</body>
+</html>

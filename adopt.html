@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adoption Application – PetPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main class="container page-section">
+    <div class="page-header">
+      <div>
+        <h1>Pet Adoption Portal 🏡</h1>
+        <p class="text-muted">Submit an adoption application and track approval updates in real time.</p>
+      </div>
+      <a href="pets.html" class="btn btn-outline">Browse Available Pets</a>
+    </div>
+
+    <div class="split-grid">
+      <section class="card panel-card">
+        <h2>Adoption Application Form</h2>
+        <form id="adoptionForm" class="form-grid" style="margin-top: 1rem;">
+          <div class="form-full">
+            <label for="adoptPetSelect">Select Available Pet</label>
+            <select id="adoptPetSelect" required></select>
+          </div>
+          <div>
+            <label for="adoptApplicantName">Full Name</label>
+            <input type="text" id="adoptApplicantName" required placeholder="Your full name">
+          </div>
+          <div>
+            <label for="adoptApplicantEmail">Email Address</label>
+            <input type="email" id="adoptApplicantEmail" required placeholder="you@example.com">
+          </div>
+          <div>
+            <label for="adoptPhone">Phone Number</label>
+            <input type="tel" id="adoptPhone" required placeholder="555-0199">
+          </div>
+          <div>
+            <label for="adoptCity">City</label>
+            <input type="text" id="adoptCity" required placeholder="Your city">
+          </div>
+          <div>
+            <label for="adoptHousing">Living Situation</label>
+            <select id="adoptHousing" required>
+              <option value="House with Yard">House with Yard</option>
+              <option value="Apartment / Condo">Apartment / Condo</option>
+              <option value="Townhouse">Townhouse</option>
+              <option value="Rural / Farm">Rural / Farm</option>
+            </select>
+          </div>
+          <div>
+            <label for="adoptExperience">Previous Pet Experience</label>
+            <input type="text" id="adoptExperience" placeholder="e.g., Raised 2 dogs previously">
+          </div>
+          <div class="form-full">
+            <label for="adoptReason">Why do you want to adopt this pet?</label>
+            <textarea id="adoptReason" rows="3" required placeholder="Tell us about your home environment, daily schedule, and care plan..."></textarea>
+          </div>
+          <div class="form-full">
+            <button type="submit" class="btn btn-primary btn-block">Submit Adoption Request</button>
+          </div>
+        </form>
+      </section>
+
+      <section>
+        <h2 style="margin-bottom: 1rem;">My Adoption Requests</h2>
+        <div id="myAdoptionRequestsList"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/notifications.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/pets.js" defer></script>
+</body>
+</html>

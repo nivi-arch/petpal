@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Pets – PetPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main class="container page-section">
+    <div class="page-header">
+      <div>
+        <h1>Pet Adoption &amp; Marketplace 🐶🐱</h1>
+        <p id="petsResultsCount" class="text-muted">Discover companions ready for a loving home.</p>
+      </div>
+      <button type="button" id="openPostPetBtn" class="btn btn-primary hidden">+ Post a Pet</button>
+    </div>
+
+    <div class="card filter-bar">
+      <input type="text" id="petSearchInput" placeholder="Search by name, breed, or city..." aria-label="Search pets">
+      <select id="petTypeFilter" aria-label="Filter by pet type">
+        <option value="all">All Types</option>
+        <option value="Dog">Dogs</option>
+        <option value="Cat">Cats</option>
+        <option value="Rabbit">Rabbits</option>
+        <option value="Bird">Birds</option>
+      </select>
+      <select id="petAgeFilter" aria-label="Filter by age">
+        <option value="all">All Ages</option>
+        <option value="young">Young (&lt; 1 yr)</option>
+        <option value="adult">Adult (1–4 yrs)</option>
+        <option value="senior">Senior (5+ yrs)</option>
+      </select>
+      <select id="petCityFilter" aria-label="Filter by city">
+        <option value="all">All Cities</option>
+      </select>
+      <select id="petPriceFilter" aria-label="Filter by price">
+        <option value="all">Any Price</option>
+        <option value="free">Free Adoption</option>
+        <option value="under200">Under $200</option>
+        <option value="200to500">$200 – $500</option>
+        <option value="over500">$500+</option>
+      </select>
+      <select id="petSortSelect" aria-label="Sort pets">
+        <option value="newest">Newest First</option>
+        <option value="price_asc">Price: Low to High</option>
+        <option value="price_desc">Price: High to Low</option>
+        <option value="age_asc">Age: Youngest</option>
+        <option value="name_asc">Name: A–Z</option>
+      </select>
+      <button type="button" id="resetPetFiltersBtn" class="btn btn-sm btn-outline">Reset</button>
+    </div>
+
+    <div id="petsGrid" class="cards-grid"></div>
+  </main>
+
+  <div id="postPetModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Post a Pet for Sale or Adoption</h2>
+        <button type="button" id="closePostPetModal" class="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <form id="postPetForm" class="form-grid">
+        <div>
+          <label for="postPetName">Pet Name</label>
+          <input type="text" id="postPetName" required placeholder="e.g., Charlie">
+        </div>
+        <div>
+          <label for="postPetType">Pet Type</label>
+          <select id="postPetType" required>
+            <option value="Dog">Dog</option>
+            <option value="Cat">Cat</option>
+            <option value="Rabbit">Rabbit</option>
+            <option value="Bird">Bird</option>
+          </select>
+        </div>
+        <div>
+          <label for="postPetBreed">Breed</label>
+          <input type="text" id="postPetBreed" required placeholder="e.g., Labrador Retriever">
+        </div>
+        <div>
+          <label for="postPetAge">Age (years)</label>
+          <input type="number" id="postPetAge" step="0.1" min="0.1" required placeholder="e.g., 1.5">
+        </div>
+        <div>
+          <label for="postPetListingType">Listing Type</label>
+          <select id="postPetListingType" required>
+            <option value="Adoption">Adoption</option>
+            <option value="Sale">Sale</option>
+          </select>
+        </div>
+        <div>
+          <label for="postPetPrice">Price ($)</label>
+          <input type="number" id="postPetPrice" min="0" value="0" required>
+        </div>
+        <div>
+          <label for="postPetCity">City</label>
+          <input type="text" id="postPetCity" required placeholder="e.g., Austin">
+        </div>
+        <div>
+          <label for="postPetGender">Gender</label>
+          <select id="postPetGender">
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+          </select>
+        </div>
+        <div class="form-full">
+          <label for="postPetTraits">Breed Characteristics (comma-separated)</label>
+          <input type="text" id="postPetTraits" placeholder="Friendly, Playful, House-trained">
+        </div>
+        <div class="form-full">
+          <label for="postPetImage">Photo URL (optional)</label>
+          <input type="url" id="postPetImage" placeholder="https://images.unsplash.com/...">
+        </div>
+        <div class="form-full">
+          <label for="postPetDesc">Description</label>
+          <textarea id="postPetDesc" rows="3" required placeholder="Share personality, care needs, and story..."></textarea>
+        </div>
+        <div class="form-full">
+          <label style="display:flex;align-items:center;gap:0.5rem;font-weight:500;">
+            <input type="checkbox" id="postPetVaccinated" style="width:auto;" checked> Up to date on vaccinations
+          </label>
+        </div>
+        <div class="form-full">
+          <button type="submit" class="btn btn-primary btn-block">Publish Pet Listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/notifications.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/pets.js" defer></script>
+</body>
+</html>

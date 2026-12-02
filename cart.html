@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart &amp; Checkout – PetPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main class="container page-section">
+    <div class="page-header">
+      <div>
+        <h1>Shopping Cart &amp; Checkout 🛒</h1>
+        <p class="text-muted">Review your items and complete simulated checkout. Free shipping on orders over $50!</p>
+      </div>
+      <a href="products.html" class="btn btn-outline">← Continue Shopping</a>
+    </div>
+
+    <div class="split-grid">
+      <section>
+        <div id="cartItemsList"></div>
+      </section>
+
+      <aside class="card panel-card">
+        <h2>Order Summary</h2>
+        <div style="margin: 1rem 0;">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="cartSubtotal">$0.00</strong>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <strong id="cartShipping">Free</strong>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Total</span>
+            <span id="cartTotal" class="text-primary">$0.00</span>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 1.25rem;">Checkout Details</h3>
+        <form id="checkoutForm" class="form-stack" style="margin-top: 0.75rem;">
+          <div>
+            <label for="checkoutName">Full Name</label>
+            <input type="text" id="checkoutName" required placeholder="Recipient name">
+          </div>
+          <div>
+            <label for="checkoutAddress">Street Address</label>
+            <input type="text" id="checkoutAddress" required placeholder="123 Oak Lane">
+          </div>
+          <div class="form-grid">
+            <div>
+              <label for="checkoutCity">City</label>
+              <input type="text" id="checkoutCity" required placeholder="Austin">
+            </div>
+            <div>
+              <label for="checkoutPhone">Phone</label>
+              <input type="tel" id="checkoutPhone" required placeholder="555-0192">
+            </div>
+          </div>
+          <div>
+            <label for="checkoutPayment">Payment Method (Simulated)</label>
+            <select id="checkoutPayment" required>
+              <option value="Card">Credit / Debit Card</option>
+              <option value="UPI">UPI / Instant Pay</option>
+              <option value="COD">Cash on Delivery</option>
+            </select>
+          </div>
+          <div id="cardDetailsFields" class="form-grid">
+            <div class="form-full">
+              <label for="checkoutCardNum">Simulated Card Number</label>
+              <input type="text" id="checkoutCardNum" placeholder="4242 4242 4242 4242" value="4242 4242 4242 4242">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/notifications.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/shop.js" defer></script>
+</body>
+</html>

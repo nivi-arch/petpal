@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications – PetPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main class="container page-section">
+    <div class="page-header">
+      <div>
+        <h1>Notifications Center 🔔</h1>
+        <p id="notifSummaryCount" class="text-muted">Stay updated on adoptions, vet bookings, vaccines, and orders.</p>
+      </div>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <button type="button" id="markAllReadBtn" class="btn btn-secondary btn-sm">Mark All as Read</button>
+        <button type="button" id="clearAllNotifsBtn" class="btn btn-danger-outline btn-sm">Clear All</button>
+      </div>
+    </div>
+
+    <div class="category-pills">
+      <button type="button" class="pill-btn active" data-notif-filter="all">All Notifications</button>
+      <button type="button" class="pill-btn" data-notif-filter="unread">Unread Only</button>
+    </div>
+
+    <div id="notificationsList"></div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/notifications.js" defer></script>
+  <script src="js/layout.js" defer></script>
+</body>
+</html>

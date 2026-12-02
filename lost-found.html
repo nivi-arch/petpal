@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost &amp; Found Pets – PetPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main class="container page-section">
+    <div class="page-header">
+      <div>
+        <h1>Lost &amp; Found Community Board 🔍</h1>
+        <p class="text-muted">Report missing or found pets in your city and help reunite them with their families.</p>
+      </div>
+    </div>
+
+    <div class="split-grid" style="grid-template-columns: 360px 1fr;">
+      <aside class="card panel-card">
+        <h2>Post Lost / Found Alert</h2>
+        <p id="lfAuthHint" class="text-xs text-muted hidden">Please <a href="login.html">login</a> to publish a post so you can mark it resolved later.</p>
+        <form id="lostFoundForm" class="form-stack" style="margin-top: 0.85rem;">
+          <div class="form-grid">
+            <div>
+              <label for="lfStatus">Post Status</label>
+              <select id="lfStatus" required>
+                <option value="Lost">Lost Pet</option>
+                <option value="Found">Found Pet</option>
+              </select>
+            </div>
+            <div>
+              <label for="lfPetType">Pet Type</label>
+              <select id="lfPetType" required>
+                <option value="Dog">Dog</option>
+                <option value="Cat">Cat</option>
+                <option value="Rabbit">Rabbit</option>
+                <option value="Bird">Bird</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="lfPetName">Pet Name / Title</label>
+            <input type="text" id="lfPetName" required placeholder="e.g., Cooper (Corgi)">
+          </div>
+          <div>
+            <label for="lfCity">City</label>
+            <input type="text" id="lfCity" required placeholder="e.g., Austin">
+          </div>
+          <div>
+            <label for="lfContact">Contact Info (Phone or Email)</label>
+            <input type="text" id="lfContact" required placeholder="e.g., 555-0142">
+          </div>
+          <div>
+            <label for="lfImage">Photo URL (optional)</label>
+            <input type="url" id="lfImage" placeholder="https://images.unsplash.com/...">
+          </div>
+          <div>
+            <label for="lfDescription">Description &amp; Last Seen Location</label>
+            <textarea id="lfDescription" rows="3" required placeholder="Collar color, markings, neighborhood..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Publish Alert</button>
+        </form>
+      </aside>
+
+      <section>
+        <div class="card filter-bar" style="grid-template-columns: 1.5fr 1fr 1fr;">
+          <input type="text" id="lfSearchInput" placeholder="Search by name, breed, or description..." aria-label="Search lost and found posts">
+          <select id="lfStatusFilter" aria-label="Filter by status">
+            <option value="all">All Statuses</option>
+            <option value="Lost">Lost</option>
+            <option value="Found">Found</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+          <select id="lfCityFilter" aria-label="Filter by city">
+            <option value="all">All Cities</option>
+          </select>
+        </div>
+
+        <div id="lostFoundGrid" class="cards-grid-3" style="grid-template-columns: repeat(2, minmax(0, 1fr));"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/notifications.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/lostfound.js" defer></script>
+</body>
+</html>

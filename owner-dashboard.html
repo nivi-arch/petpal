@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Owner Dashboard – PetPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main id="ownerDashboardRoot" class="container page-section">
+    <div class="page-header">
+      <div>
+        <h1>Welcome, <span id="ownerWelcomeName">Pet Owner</span> 🐾</h1>
+        <p class="text-muted">Manage your pets, health alerts, listings, appointments, orders, and community posts.</p>
+      </div>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <a href="health.html" class="btn btn-secondary">Manage Health Records</a>
+        <a href="pets.html" class="btn btn-primary">+ Post a Pet</a>
+      </div>
+    </div>
+
+    <div class="dashboard-layout">
+      <aside class="card dashboard-sidebar">
+        <div class="sidebar-title">Owner Workspace</div>
+        <nav class="sidebar-nav">
+          <button type="button" class="sidebar-btn active" data-owner-tab="overview">📊 Full Overview</button>
+          <button type="button" class="sidebar-btn" data-owner-tab="alerts">🚨 Vaccine Alerts</button>
+          <button type="button" class="sidebar-btn" data-owner-tab="pets">🐶 My Pets</button>
+          <button type="button" class="sidebar-btn" data-owner-tab="listings">🏡 My Listings</button>
+          <button type="button" class="sidebar-btn" data-owner-tab="adoptions">📋 Adoption Requests</button>
+          <button type="button" class="sidebar-btn" data-owner-tab="appointments">🩺 Appointments</button>
+          <button type="button" class="sidebar-btn" data-owner-tab="orders">📦 My Orders</button>
+          <button type="button" class="sidebar-btn" data-owner-tab="lostfound">🔍 Lost &amp; Found</button>
+        </nav>
+      </aside>
+
+      <div>
+        <div class="stats-grid">
+          <div class="stat-card stat-card-orange">
+            <div class="stat-label">My Health Profiles</div>
+            <div id="statOwnerPets" class="stat-value">0</div>
+          </div>
+          <div class="stat-card stat-card-teal">
+            <div class="stat-label">Marketplace Listings</div>
+            <div id="statOwnerListings" class="stat-value">0</div>
+          </div>
+          <div class="stat-card stat-card-indigo">
+            <div class="stat-label">Upcoming Vet Visits</div>
+            <div id="statOwnerAppts" class="stat-value">0</div>
+          </div>
+          <div class="stat-card stat-card-rose">
+            <div class="stat-label">Vaccine Due Alerts</div>
+            <div id="statOwnerAlerts" class="stat-value">0</div>
+          </div>
+        </div>
+
+        <section class="card dash-section" data-owner-section="alerts">
+          <div class="section-head-row">
+            <h2>🚨 Vaccination Due Alerts</h2>
+            <a href="health.html" class="btn btn-sm btn-outline">Open Health Tracker</a>
+          </div>
+          <div id="ownerVacAlertsList"></div>
+        </section>
+
+        <section class="card dash-section" data-owner-section="pets">
+          <div class="section-head-row">
+            <h2>🐶 My Pets (Health Profiles)</h2>
+            <a href="health.html" class="btn btn-sm btn-outline">+ Add Pet Profile</a>
+          </div>
+          <div id="ownerHealthPetsList"></div>
+        </section>
+
+        <section class="card dash-section" data-owner-section="listings">
+          <div class="section-head-row">
+            <h2>🏡 My Marketplace Listings</h2>
+            <a href="pets.html" class="btn btn-sm btn-outline">View Marketplace</a>
+          </div>
+          <div id="ownerListingsTable"></div>
+        </section>
+
+        <section class="card dash-section" data-owner-section="adoptions">
+          <div class="section-head-row">
+            <h2>📋 Adoption Requests &amp; Inquiries</h2>
+            <a href="adopt.html" class="btn btn-sm btn-outline">Adoption Portal</a>
+          </div>
+          <div id="ownerAdoptionsList"></div>
+        </section>
+
+        <section class="card dash-section" data-owner-section="appointments">
+          <div class="section-head-row">
+            <h2>🩺 Upcoming Vet Appointments</h2>
+            <a href="vets.html" class="btn btn-sm btn-outline">Book Vet</a>
+          </div>
+          <div id="ownerApptsList"></div>
+        </section>
+
+        <section class="card dash-section" data-owner-section="orders">
+          <div class="section-head-row">
+            <h2>📦 My Shop Orders</h2>
+            <a href="orders.html" class="btn btn-sm btn-outline">Order Details</a>
+          </div>
+          <div id="ownerOrdersList"></div>
+        </section>
+
+        <section class="card dash-section" data-owner-section="lostfound">
+          <div class="section-head-row">
+            <h2>🔍 My Lost &amp; Found Posts</h2>
+            <a href="lost-found.html" class="btn btn-sm btn-outline">Lost &amp; Found Board</a>
+          </div>
+          <div id="ownerLostFoundList"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="ownerResubmitModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Edit &amp; Resubmit Pet Listing</h2>
+        <button type="button" id="closeOwnerResubmitModal" class="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div id="ownerRejectionBanner" class="form-error hidden" style="margin-bottom: 1rem;"></div>
+      <form id="ownerResubmitForm" class="form-grid">
+        <input type="hidden" id="resubmitPetId">
+        <div>
+          <label for="resubmitPetName">Pet Name</label>
+          <input type="text" id="resubmitPetName" required>
+        </div>
+        <div>
+          <label for="resubmitPetType">Type</label>
+          <select id="resubmitPetType" required>
+            <option value="Dog">Dog</option>
+            <option value="Cat">Cat</option>
+            <option value="Rabbit">Rabbit</option>
+            <option value="Bird">Bird</option>
+          </select>
+        </div>
+        <div>
+          <label for="resubmitPetBreed">Breed</label>
+          <input type="text" id="resubmitPetBreed" required>
+        </div>
+        <div>
+          <label for="resubmitPetAge">Age (years)</label>
+          <input type="number" id="resubmitPetAge" step="0.1" min="0.1" required>
+        </div>
+        <div>
+          <label for="resubmitPetPrice">Price ($)</label>
+          <input type="number" id="resubmitPetPrice" min="0" required>
+        </div>
+        <div>
+          <label for="resubmitPetCity">City</label>
+          <input type="text" id="resubmitPetCity" required>
+        </div>
+        <div class="form-full">
+          <label for="resubmitPetImage">Photo URL</label>
+          <input type="url" id="resubmitPetImage" placeholder="https://...">
+        </div>
+        <div class="form-full">
+          <label for="resubmitPetDesc">Description</label>
+          <textarea id="resubmitPetDesc" rows="3" required></textarea>
+        </div>
+        <div class="form-full">
+          <button type="submit" class="btn btn-primary btn-block">Save &amp; Resubmit for Approval</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/notifications.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/health.js" defer></script>
+  <script src="js/shop.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</body>
+</html>
